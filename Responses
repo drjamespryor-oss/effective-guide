@@ -1,0 +1,109 @@
+Body
+
+application/json
+
+application/json
+JSON Response structure for sec13f endpoint.
+
+array of:
+Date
+string<date-time>
+required
+Filing date (expressed in ms since Epoch CST)
+
+ReportPeriod
+string<date-time>
+Reporting period end date (expressed in ms since Epoch CST)
+
+Name
+string
+required
+Ticker
+string
+Company ticker
+
+CUSIP
+string
+Company CUSIP
+
+Fund
+string
+required
+Name of the institution
+
+Class
+string
+Text description of the holdings
+
+Value
+integer
+required
+Value (USD) of fund's position
+
+Shares
+integer
+required
+Number of shares held by fund
+
+SH/PRN
+string
+required
+Indicates whether holdings are principal amount on debt securities
+
+Put/Call
+string
+required
+Indicates whether holdings are puts or calls
+
+Direction
+string
+Investment discretion held by manager
+
+Token
+:
+date
+:
+string
+owner
+:
+string
+page
+:
+integer
+page_size
+:
+integer
+period
+:
+string
+ticker
+:
+string
+today
+:
+Not SetFalseTrue
+
+select an option
+Send API Request
+library(httr)
+
+url <- "https://api.quiverquant.com/beta/live/sec13f"
+
+response <- VERB("GET", url, add_headers('Authorization' = 'Bearer 123'), content_type("application/octet-stream"), accept("application/json"))
+
+content(response, "text")
+[
+  {
+    "Date": "2019-08-24T14:15:22Z",
+    "ReportPeriod": "2019-08-24T14:15:22Z",
+    "Name": "string",
+    "Ticker": "string",
+    "CUSIP": "string",
+    "Fund": "string",
+    "Class": "string",
+    "Value": 0,
+    "Shares": 0,
+    "SH/PRN": "string",
+    "Put/Call": "string",
+    "Direction": "string"
+  }
